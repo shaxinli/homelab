@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+appdata/
+backups/
+secrets/
