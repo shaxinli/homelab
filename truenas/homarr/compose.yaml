@@ -1,0 +1,17 @@
+services:
+  homarr:
+    container_name: homarr
+    image: ghcr.io/homarr-labs/homarr:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - homarr_data:/appdata
+    environment:
+      SECRET_ENCRYPTION_KEY: ${SECRET_ENCRYPTION_KEY:?Required}
+    ports:
+      - "7575:7575"
+
+volumes:
+  homarr_data:
+    external: true
+    name: homarr_data
