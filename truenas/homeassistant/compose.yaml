@@ -1,0 +1,21 @@
+services:
+  homeassistant:
+    image: lscr.io/linuxserver/homeassistant:${HA_VERSION:-latest}
+    container_name: homeassistant
+    network_mode: host
+    privileged: true
+
+    environment:
+      PUID: ${PUID:-0}
+      PGID: ${PGID:-0}
+      TZ: ${TZ:-Europe/London}
+
+    volumes:
+      - homeassistant:/config
+
+    restart: always
+
+volumes:
+  homeassistant:
+    external: true
+    name: homeassistant
